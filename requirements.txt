@@ -1,0 +1,15 @@
+# Proposed Python environment.
+# Exact dependencies should be finalized with the chosen products and pipeline.
+
+numpy
+pandas
+xarray
+rasterio
+rioxarray
+geopandas
+scikit-learn
+scipy
+matplotlib
+jupyter
+torch
+torchvision

@@ -1,0 +1,11 @@
+# Project Explanation
+
+This project is a scientific machine learning research proposal for monitoring polar ice and snowmelt conditions by combining Sentinel-1 Synthetic Aperture Radar imagery with NSIDC reference products and ERA5 environmental data. SAR is valuable in polar monitoring because radar observations can be collected through clouds and darkness, while environmental variables provide context about temperature, precipitation, radiation, and other conditions associated with surface change.
+
+The proposed data pipeline begins with selecting a clearly defined study region, seasonal window, and prediction target. Sentinel-1 scenes would be calibrated, filtered, terrain-corrected, reprojected, and aligned with NSIDC reference data and ERA5 variables. Candidate inputs include VV and VH backscatter, polarization ratios, texture measurements, temporal backscatter change, air and surface temperature, snowfall, radiation, and seasonal features.
+
+The modeling plan starts with interpretable baselines such as Logistic Regression, Random Forest, and gradient-boosted trees. A CNN-based spatial classifier would be evaluated only after the baselines are established. If repeat observations are available, a temporal or spatiotemporal model could be added to study changes across time. Ablation experiments would compare SAR-only, environmental-only, and fused models.
+
+A central challenge is preventing overly optimistic evaluation. Neighboring pixels and repeated observations are highly correlated, so random pixel-level splits can leak nearly identical information into both training and test sets. The proposal therefore recommends scene-level, geographic, seasonal, and temporal holdouts. Performance should be reported with balanced classification metrics, calibration, uncertainty maps, and regional error analysis.
+
+This repository intentionally presents the work as a proposal rather than a completed system. It demonstrates research framing, multimodal sensor-data design, geospatial preprocessing, scientific evaluation, and uncertainty planning. A future implementation would add exact product versions, a reproducible acquisition manifest, code, model artifacts, training logs, and verified experimental results.
